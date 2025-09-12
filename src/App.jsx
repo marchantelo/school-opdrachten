@@ -16,7 +16,9 @@ function App() {
   }, []);
 
   return (
-    <div className="App">
+
+    <article className="App">
+ 
       <h1>Meal List</h1>
 
       {meals.map((meal) => (
@@ -34,7 +36,7 @@ function App() {
 
 
 
-    </div>
+    </article>
   );
 }
 
