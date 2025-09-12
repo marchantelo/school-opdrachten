@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 
-function App() {
+function Dish() {
   const [meals, setMeals] = useState([]);
 
   useEffect(() => {
@@ -40,4 +40,4 @@ function App() {
   );
 }
 
-export default App;
+export default Dish;
