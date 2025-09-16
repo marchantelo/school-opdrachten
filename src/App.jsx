@@ -4,16 +4,16 @@ import './App.css';
 function Dish() {
   const [meals, setMeals] = useState([]);
 
-  useEffect(() => {
-    fetch("https://www.themealdb.com/api/json/v1/1/search.php?f=a")
-      .then((response) => response.json())
-      .then((data) =>
-        data.meals.forEach(() => {
-        setMeals(data.meals); 
-        console.log(data.meals);
-        }));
+useEffect(() => {
+  fetch("https://www.themealdb.com/api/json/v1/1/search.php?f=a")
+    .then((response) => response.json())
+    .then((data) => {
+      setMeals(data.meals);
+      console.log(data.meals);
+    });
+}, []);
 
-  }, []);
+
 
   return (
 
