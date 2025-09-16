@@ -41,3 +41,4 @@ useEffect(() => {
 }
 
 export default Dish;
+export { Dish as App };
