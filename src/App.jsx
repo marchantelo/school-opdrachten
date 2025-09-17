@@ -15,21 +15,32 @@ function Dish({ meal }) {
 
 function Meals() {
   const [meals, setMeals] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch("https://www.themealdb.com/api/json/v1/1/search.php?f=a")
       .then((res) => res.json())
-      .then((data) => setMeals(data.meals || []));
+      .then((data) => {
+        setMeals(data.meals || []);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   }, []);
 
-  const mealArticles = meals.map((meal) => (
-    <Dish key={meal.idMeal} meal={meal} />
-  ));
+  if (loading) {
+    return <p>Loading meals...</p>;
+  }
+
+  if (meals.length === 0) {
+    return <p>No meals found.</p>;
+  }
 
   return (
     <section>
       <h1>Meal List</h1>
-      {mealArticles}
+      {meals.map((meal) => (
+        <Dish key={meal.idMeal} meal={meal} />
+      ))}
     </section>
   );
 }
