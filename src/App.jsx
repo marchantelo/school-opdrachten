@@ -29,7 +29,7 @@ function Meals() {
   return (
     <section>
       <h1>Meal List</h1>
-      {meals.length === 0 ? <p>No meals found.</p> : mealArticles}
+      {mealArticles}
     </section>
   );
 }
