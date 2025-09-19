@@ -1,9 +1,25 @@
 import { useState, useEffect } from "react";
 
 function Dish({ meal }) {
+  const [title, setTitle] = useState(meal.strMeal);
+
+  const handleEdit = () => {
+    const newTitle = prompt("Voer een nieuwe titel in:", title);
+    if (newTitle && newTitle.trim() !== "") {
+      setTitle(newTitle);
+    }
+  };
+
   return (
-    <article>
-      <h2>{meal.strMeal}</h2>
+    <article style={{ position: "relative", marginBottom: "20px" }}>
+      <h2>{title}</h2>
+      <img
+        src="https://cdn.webshopapp.com/shops/338907/files/417643009/roller.jpg"
+        alt="Edit title"
+        width="20"
+        style={{ cursor: "pointer", marginLeft: "10px" }}
+        onClick={handleEdit}
+      />
       <p><strong>Category:</strong> {meal.strCategory}</p>
       <p><strong>Area:</strong> {meal.strArea}</p>
       <p><strong>Instructions:</strong> {meal.strInstructions}</p>
