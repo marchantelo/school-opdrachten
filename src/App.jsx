@@ -1,4 +1,4 @@
-import Meals from "./Meals";
+import Meals from "./Dish";
 import "./App.css";
 
 function App() {
