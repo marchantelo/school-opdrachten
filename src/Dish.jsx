@@ -1,17 +1,8 @@
 import { useState, useEffect } from "react";
 
-function LetterButtons({ setLetter }) {
-  return (
-    <div style={{ marginBottom: "20px" }}>
-      <button onClick={() => setLetter("a")}>A</button>
-      <button onClick={() => setLetter("b")}>B</button>
-      <button onClick={() => setLetter("c")}>C</button>
-    </div>
-  );
-}
 function Dish({ meal }) {
   return (
-    <article style={{ marginBottom: "20px" }}>
+    <article>
       <h2>{meal.strMeal}</h2>
       <p><strong>Category:</strong> {meal.strCategory}</p>
       <p><strong>Area:</strong> {meal.strArea}</p>
@@ -20,9 +11,8 @@ function Dish({ meal }) {
   );
 }
 
-function App() {
-  const [letter, setLetter] = useState("a");  
-  const [meals, setMeals] = useState([]);     
+function Meals({ letter }) {
+  const [meals, setMeals] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -34,23 +24,23 @@ function App() {
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [letter]); 
+  }, [letter]);
+
+  if (loading) {
+    return <p>Bezig met laden...</p>;
+  }
+
+  if (meals.length === 0) {
+    return <p>Geen gerechten gevonden.</p>;
+  }
 
   return (
-    <main style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
-      <h1>Menukaart</h1>
-    
-      <LetterButtons setLetter={setLetter} />
-
-      {loading && <p>Bezig met laden...</p>}
-      {!loading && meals.length === 0 && <p>Geen gerechten gevonden.</p>}
-
-
+    <section>
       {meals.map((meal) => (
         <Dish key={meal.idMeal} meal={meal} />
       ))}
-    </main>
+    </section>
   );
 }
 
-export default App;
+export default Meals;
